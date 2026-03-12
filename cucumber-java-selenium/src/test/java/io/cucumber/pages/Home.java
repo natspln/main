@@ -14,8 +14,24 @@ public class Home extends Page {
   @FindBy(css = "h1")
   private WebElement title;
 
+  @FindBy(css = "li > a")
+  private java.util.List<WebElement> exampleLinks;
+
   public WebElement getTitle() {
     return title;
+  }
+
+  public java.util.List<String> getExampleLinkTexts() {
+    return exampleLinks.stream()
+        .map(WebElement::getText)
+        .collect(java.util.stream.Collectors.toList());
+  }
+
+  public void clickExample(String linkText) {
+    exampleLinks.stream()
+        .filter(link -> link.getText().equals(linkText))
+        .findFirst()
+        .ifPresent(WebElement::click);
   }
 
   public void refresh() {

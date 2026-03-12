@@ -10,8 +10,11 @@ public class Home extends Context {
     super(manager);
   }
 
-  @Given("an example Home Page step")
-  public void exampleHomePageStep() {
-    System.out.println("printing shared stash :" + getTestStash().toString());
+  @io.cucumber.java.en.Then("the following examples should be listed:")
+  public void theFollowingExamplesShouldBeListed(java.util.List<String> expectedExamples) {
+    io.cucumber.pages.Home homePage = new io.cucumber.pages.Home(manager.getDriver());
+    java.util.List<String> actualExamples = homePage.getExampleLinkTexts();
+    
+    org.junit.jupiter.api.Assertions.assertEquals(expectedExamples, actualExamples, "The list of examples on the homepage is incorrect");
   }
 }
