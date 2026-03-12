@@ -50,14 +50,14 @@ Feature: The Internet
       | Typos |
       | WYSIWYG Editor |
 
-  @TEST_TI_0001
+  @TEST_TI_0002
   Scenario: Basic Auth allows validated access
     Given the page under test is 'https://the-internet.herokuapp.com'
     When the 'Basic Auth' example is opened
     And valid credentials are supplied
     Then Congratulations should be displayed
     
-  @TEST_TI_0001
+  @TEST_TI_0003
   Scenario: Sortable Data Tables - Example 1 displays the expected 4 results
     Given the page under test is 'https://the-internet.herokuapp.com'
     When the 'Sortable Data Tables' example is opened
